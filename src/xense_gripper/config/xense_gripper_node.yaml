@@ -1,0 +1,9 @@
+xense_gripper:
+  ros__parameters:
+    default_speed: 0.1
+    joint_names:
+      - xense_finger_left_joint
+      - xense_finger_right_joint
+    state_publish_rate: 30
+    feedback_publish_rate: 10
+

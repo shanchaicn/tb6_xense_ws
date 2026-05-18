@@ -1,0 +1,8 @@
+trajectory_bridge_node:
+  ros__parameters:
+    robot_ip: "192.168.50.1"
+    robot_port: 5868
+    rpc_timeout_ms: 30000
+    auto_init: true
+    motion_complete_delay_s: 0.0
+    dep_err: 0.00

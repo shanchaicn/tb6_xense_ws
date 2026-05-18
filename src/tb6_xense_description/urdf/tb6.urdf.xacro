@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="tb6_xense">
+  
+  <!-- Args -->
+  <xacro:arg name="ee_id" default="none" /> <!-- none, my_gripper, etc -->
+
+  <!-- Include the base robot URDF -->
+  <!-- We'll wrap the existing URDF content here, or include it -->
+  <xacro:include filename="$(find tb6_xense_description)/urdf/TB6-R5-core.xacro"/>
+  <xacro:include filename="$(find realsense2_description)/urdf/_d435i.urdf.xacro"/>
+
+  <!-- Include end-effectors based on arg (gripper 与 xense_gripper 等价) -->
+  <xacro:if value="${'$(arg ee_id)' == 'xense_gripper' or '$(arg ee_id)' == 'gripper'}">
+    <!-- Include the gripper URDF -->
+    <xacro:include filename="$(find tb6_xense_description)/urdf/xense-gripper-core.xacro"/>
+
+    <!-- Attach the gripper to the last link (link6) -->
+    <!-- You may need to adjust the origin rpy/xyz to correctly align the gripper with link6 -->
+    <joint name="gripper_mount_joint" type="fixed">
+      <!-- <origin xyz="0 0 0.062" rpy="0 0 0" /> -->
+      <origin xyz="0 0 0.12" rpy="0 0 0" />     
+      <parent link="link6" />
+      <child link="gripper_base_link" />
+    </joint>
+
+    <!-- D435i camera on gripper base, x=-0.05+0.0125=-0.0375 m -->
+    <xacro:sensor_d435i parent="gripper_base_link" name="d435i_camera">
+      <origin xyz="-0.0375 -0.0325 0.005" rpy="0 -1.5708 0"/>
+    </xacro:sensor_d435i>
+
+    <!-- 固定在 D435i 上的额外坐标系，可按需改 xyz/rpy -->
+    <link name="d435i_RGB_camera_link"/>
+    <joint name="d435i_camera_fixed_joint" type="fixed">
+      <parent link="d435i_camera_link"/>
+      <child link="d435i_RGB_camera_link"/>
+      <origin xyz="0 0.015 0" rpy="0 0 0"/>
+    </joint>
+  </xacro:if>
+
+</robot>

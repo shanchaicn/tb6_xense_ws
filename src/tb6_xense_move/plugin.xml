@@ -1,0 +1,18 @@
+<library path="tb6_xense_move">
+  <class
+    name="tb6_xense_move/RobotPanelPlugin"
+    type="tb6_xense_move.rqt_robot_panel.RobotPanelPlugin"
+    base_class_type="rqt_gui_py::Plugin">
+    <description>TB6 机器人控制面板：JogCartesian 点动 + 抓取流程 + 夹爪控制</description>
+    <qtgui>
+      <group>
+        <label>Robot</label>
+        <icon type="theme">input-gaming</icon>
+        <statustip>TB6 Robot</statustip>
+      </group>
+      <label>TB6 Robot Panel</label>
+      <icon type="theme">input-gaming</icon>
+      <statustip>TB6 机器人控制面板</statustip>
+    </qtgui>
+  </class>
+</library>

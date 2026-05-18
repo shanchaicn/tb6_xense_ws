@@ -1,0 +1,47 @@
+# GraspNet 桥接节点参数（与 tb6_xense_ws + RealSense 配合）
+# 坐标系说明：
+#   - GraspNet 深度图对应 ROS 的 camera_color_optical_frame（使用 aligned_depth_to_color 时）
+#   - world 由 base_link 绕 Z 轴顺时针旋转 90° 得到；launch 会发布 base_link -> world 的静态 TF
+grasp_bridge_node:
+  ros__parameters:
+    # 相机话题：camera_name:=d435i_camera 时话题为 /camera/d435i_camera/...，与 URDF 的 d435i_camera_* TF 一致
+    color_topic: "/camera/d435i_camera/color/image_raw"
+    depth_topic: "/camera/d435i_camera/aligned_depth_to_color/image_raw"
+    camera_info_topic: "/camera/d435i_camera/color/camera_info"
+    # 与 GraspNet 深度图对应的 TF 坐标系
+    camera_frame: "d435i_camera_color_optical_frame"
+    # 发布抓取位姿的坐标系：base_link 或 world
+    target_frame: "world"
+    # 是否启用 GraspNet（false 时仅做点云/图像转发）
+    enable_graspnet: true
+    # 模型与推理
+    checkpoint_path: ""   # 留空则用 ~/tc6_xense/lib/graspnet-baseline/logs/log_rs/checkpoint.tar
+    num_point: 20000
+    num_view: 300
+    collision_thresh: 0.01
+    voxel_size: 0.01
+    depth_scale: 1.0         # GraspNet 插入深度缩放系数 (0~1)
+    depth_min: 0.3
+    depth_max: 1.2
+    # 点云 frame：launch 中 camera_name:=d435i_camera，驱动发布 d435i_camera_link / d435i_camera_color_optical_frame，与 URDF 同名，TF 合一
+    enable_point_cloud: true
+    use_realsense_point_cloud: false
+    realsense_point_cloud_topic: "/camera/d435i_camera/depth/color/points"
+    point_cloud_frame: "d435i_camera_color_optical_frame"
+    point_cloud_topic: "grasp/point_cloud"
+    point_cloud_hz: 2.0
+    # /run_grasp 一次推理时发布得分最高的 top_k 个到 /grasp_poses，最佳一个到 /grasp_pose
+    top_k: 5
+    # 柔性抓取（MoveL 到位后自动执行三阶段力控夹取）
+    enable_soft_grasp: true
+    gripper_mac: "b6cb8bcf418c"
+    sensor_a_serial: "OG000709"
+    sensor_b_serial: "OG000716"
+    sensor_a_ip: "192.168.66.2"
+    sensor_b_ip: "192.168.66.2"
+    # 柔性抓取力控参数
+    grip_force_limit: 35.0    # 夹爪力安全上限 (N)
+    gripper_fmax: 15.0        # 夹爪硬件层力限 (N)
+    f_contact: 0.1            # 接触检测阈值 (N)
+    f_soft_max: 1.0           # 精细闭合停止力 (N)
+    f_hard_max: 5.0           # 传感器合力上限 (N)

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+     <!-- 修改了joint1 2 的z轴添加了1cm -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="xense_gripper">
+  <link
+    name="gripper_base_link">
+    <inertial>
+      <origin
+        xyz="-0.00010597 -0.0005132 0.056681"
+        rpy="0 0 0" />
+      <mass
+        value="0.10293" />
+      <inertia
+        ixx="0.0001971"
+        ixy="-1.7876E-08"
+        ixz="-1.2777E-07"
+        iyy="6.3398E-05"
+        iyz="-4.9757E-07"
+        izz="0.00015172" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tb6_xense_description/meshes/robot_ee/xense_gripper/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.62745 0.62745 0.62745 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tb6_xense_description/meshes/robot_ee/xense_gripper/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="gripper_link1">
+    <inertial>
+      <origin
+        xyz="0.0036154 -0.0041487 -0.028728"
+        rpy="0 0 0" />
+      <mass
+        value="0.030053" />
+      <inertia
+        ixx="8.9431E-06"
+        ixy="7.2792E-07"
+        ixz="-4.3344E-07"
+        iyy="4.5311E-06"
+        iyz="-5.2824E-07"
+        izz="7.3502E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tb6_xense_description/meshes/robot_ee/xense_gripper/link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tb6_xense_description/meshes/robot_ee/xense_gripper/link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="gripper_joint1"
+    type="prismatic">
+    <origin
+      xyz="0 -0.001919 0.14528"
+      rpy="0 0 0" />
+    <parent
+      link="gripper_base_link" />
+    <child
+      link="gripper_link1" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="0"
+      upper="0.0425"
+      effort="100"
+      velocity="0.1" />
+  </joint>
+  <link
+    name="gripper_link2">
+    <inertial>
+      <origin
+        xyz="-0.0033787 -0.037843 -0.029961"
+        rpy="0 0 0" />
+      <mass
+        value="0.031829" />
+      <inertia
+        ixx="9.0184E-06"
+        ixy="7.2792E-07"
+        ixz="4.3344E-07"
+        iyy="4.5894E-06"
+        iyz="5.2824E-07"
+        izz="7.4726E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tb6_xense_description/meshes/robot_ee/xense_gripper/link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.1 0.1 0.1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://tb6_xense_description/meshes/robot_ee/xense_gripper/link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="gripper_joint2"
+    type="prismatic">
+    <origin
+      xyz="0 0 0.14528"
+      rpy="0 0 0" />
+    <parent
+      link="gripper_base_link" />
+    <child
+      link="gripper_link2" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="0"
+      upper="0.0425"
+      effort="100"
+      velocity="0.1" />
+  </joint>
+
+  <link name="gripper_tcp_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.01" />
+      </geometry>
+      <material name="red">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="gripper_tcp_joint" type="fixed">
+    <origin xyz="0 0 0.154" rpy="0 0 0" />
+    <parent link="gripper_base_link" />
+    <child link="gripper_tcp_link" />
+  </joint>
+  <!-- 固定在 link6 上 224+0573-->
+  <!-- <joint name="gripper_tcp_joint" type="fixed">
+    <origin xyz="0 0 0.281" rpy="0 0 0" />
+    <parent link="link6" />
+    <child link="gripper_tcp_link" />
+  </joint> -->
+</robot>

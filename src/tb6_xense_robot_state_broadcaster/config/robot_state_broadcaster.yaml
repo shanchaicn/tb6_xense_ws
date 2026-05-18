@@ -1,0 +1,11 @@
+tb6_robot_state_broadcaster_node:
+  ros__parameters:
+    # /joint_states 发布频率 (Hz)。0 = 不节流，随 true_topic 回调发布；>0 = 节流到该频率
+    publish_hz: 0.0
+
+    # 夹爪状态是否启用（从 XenseGripper 读取）
+    enable_gripper_status: true
+    # 夹爪轮询频率 (Hz)
+    gripper_poll_hz: 2.0
+    # 是否在终端打印关节/夹爪状态
+    enable_console_status: true
